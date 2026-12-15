@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/static_export-aktif-9a4420?style=flat-square&labelColor=2b2b2b" alt="static export" />
 </p>
 
-<p align="center"><sub>Template landing page studio perangkat lunak — isi kosong, siap diganti. Next.js 16 · React 19 · Tailwind CSS 4 · TypeScript.</sub></p>
+<p align="center"><sub>Template landing page studio perangkat lunak, isi kosong dan siap diganti.</sub></p>
 
 ---
 
@@ -40,36 +40,41 @@ Lalu ganti isi di satu tempat: `app/page.tsx`.
 
 | Konstanta (atas `app/page.tsx`) | Isi |
 |---|---|
-| `BRAND` | Nama studio, dipakai di header, paragraf hero, footer, hak cipta |
-| `KONTAK` | URL tombol "Hubungi kami" dan CTA penutup (mis. `https://domainanda.id/kontak` atau `mailto:`) |
-| `SITUS` | URL tautan proyek dan tautan "situs utama" di footer |
-| `layanan`, `proses`, `karya`, `proyekBerjalan`, `faq`, `strip` | Semua teks section |
+| `BRAND` | Nama studio, dipakai di header, paragraf hero, footer |
+| `EMAIL` | Alamat email yang tampil di blok ajakan |
+| `KONTAK` | Tautan tombol, default `mailto:` dari `EMAIL` |
+| `SITUS` | Tautan tiap baris proyek |
+| `dikerjakan`, `layanan`, `proses`, `karya` | Semua teks section |
 
-Lalu ganti `title` dan `description` di `app/layout.tsx`.
+Setelah itu ganti `title` dan `description` di `app/layout.tsx`.
 
 ## Fitur
 
-- **Statis penuh** — `output: "export"`, hasil build di `out/`; tanpa server, database, API, atau environment variable.
-- **Animasi tanpa library** — `components/Reveal.tsx`: `IntersectionObserver` + CSS transition; menghormati `prefers-reduced-motion`.
-- **Font lokal** — Hedvig Letters Serif + Reddit Sans, di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts.
-- **Token terpusat** — warna, font, dan radius di blok `@theme` pada `app/globals.css`.
-- **Kontras terukur** — teks utama 15,9:1, teks sekunder 6,2:1, aksen 5,6:1 (semua ≥ WCAG AA).
-- **JavaScript klien minimal** — hanya komponen Reveal yang `"use client"`.
-- **Responsif** — diuji 1440×900 dan 390×844 tanpa overflow horizontal.
+- **Statis penuh**: `output: "export"`, hasil build di `out/`; tanpa server, database, API, atau environment variable.
+- **Tanpa JavaScript klien**: tidak ada komponen `"use client"`; semua interaksi memakai CSS dan elemen native.
+- **Font lokal**: Hedvig Letters Serif dan Reddit Sans di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts.
+- **Token terpusat**: warna dan font di blok `@theme` pada `app/globals.css`.
+- **Kontras terukur**: teks utama 15,4:1, teks sekunder 5,6:1, aksen 5,2:1, semuanya di atas WCAG AA.
+- **Fokus keyboard terlihat**: outline 2px aksen dengan offset 3px pada semua elemen interaktif.
+- **Tap target**: tombol 45 sampai 47 px, di atas batas 44 px.
+- **Responsif**: diuji pada 1440×900 dan 390×844 tanpa overflow horizontal.
+
+## Arah desain
+
+Baca [DESIGN.md](DESIGN.md). Ringkasnya: palet kertas dan tinta dengan satu aksen bata, serif untuk judul, sans humanis untuk teks, tanpa gradien, tanpa ikon dekoratif, tanpa animasi.
+Dials: **ENERGY 2 / RHYTHM 3 / MOTION 1**.
 
 ## Isi halaman
 
 | Bagian | Isi |
 |---|---|
-| Header | Merek + navigasi + tombol **Hubungi kami**, sticky dengan latar blur |
-| Hero | Headline serif, ringkasan studio, 2 CTA, 3 data singkat, panel **PROYEK BERJALAN** |
-| Strip layanan | Marquee pelan, berhenti saat hover, diam saat `prefers-reduced-motion` |
-| 01 — Layanan | Tiga kartu layanan dengan chip teknologi |
-| 02 — Proses | Empat langkah bernomor |
-| 03 — Karya | Tiga kartu proyek (placeholder) |
-| 04 — Tanya | Empat FAQ dengan `<details>` native, tanpa JavaScript |
-| CTA penutup | Kartu gelap ajakan menghubungi |
-| Footer | Merek, navigasi, tautan situs, hak cipta |
+| Header | Merek, navigasi, tombol **Hubungi kami**, garis bawah 1px |
+| Hero | Judul serif besar, ringkasan studio, dua aksi, daftar **Status proyek** |
+| Yang kami kerjakan | Tiga layanan; judul di kolom kiri, isi di kolom kanan |
+| Cara kerja | Empat langkah sebaris, masing-masing dengan garis atas |
+| Yang sudah dikerjakan | Tiga baris proyek lebar: nomor, deskripsi, meta di kanan |
+| Ajakan | Blok tinta penuh dengan satu tombol dan alamat email |
+| Footer | Merek, navigasi, tahun |
 
 ## Kustomisasi
 
@@ -79,32 +84,31 @@ pnpm typecheck    # tsc --noEmit
 npx serve out     # pratinjau hasil build
 ```
 
-- **Warna** — token `@theme` di `app/globals.css`: `paper`, `card`, `ink`, `ash`, `line`, `clay`, `pine`, `sand`.
-- **Font** — ganti file di `app/fonts/`, sesuaikan `localFont` di `app/layout.tsx`.
-- **Banner README** — sunting `docs/banner.html`, buka lewat server statis, ambil screenshot 1280×520.
-- **Contoh project** — tiga entri di `karya` dan `proyekBerjalan` adalah placeholder; ganti dengan proyek Anda atau hapus section-nya.
+- **Warna**: token `@theme` di `app/globals.css`, yaitu `paper`, `ink`, `accent`, `muted`, `line`, `card`.
+- **Font**: ganti file di `app/fonts/`, sesuaikan `localFont` di `app/layout.tsx`.
+- **Banner README**: sunting `docs/banner.html`, buka lewat server statis, ambil screenshot 1280×520.
+- **Contoh proyek**: entri di `dikerjakan` dan `karya` adalah placeholder. Ganti dengan proyek Anda, atau hapus section-nya.
 
 ## Struktur
 
 ```
 app/
   layout.tsx        metadata, font lokal, <html lang="id">
-  page.tsx          seluruh section; konfigurasi & daftar teks di bagian atas
-  globals.css       token @theme, grain, reveal, marquee, FAQ
+  page.tsx          seluruh section; konstanta dan daftar teks di bagian atas
+  globals.css       token @theme, tipografi dasar, fokus keyboard
   not-found.tsx     404
-  fonts/            woff2 + lisensi OFL
-components/
-  Reveal.tsx        animasi masuk saat elemen terlihat
+  fonts/            woff2 dan lisensi OFL
 docs/
   banner.png · banner.html
   preview-hero.png · preview-desktop.png · preview-mobile.png
+DESIGN.md           arah desain: palet, tipografi, dials, larangan
 ```
 
 ## Deploy
 
 Build menghasilkan folder `out/` yang bisa diunggah ke host statis mana pun (Cloudflare Pages, Netlify, GitHub Pages). Tidak ada environment variable.
 
-## Lisensi & kredit
+## Lisensi dan kredit
 
-- Kode: MIT — lihat [LICENSE](LICENSE).
+- Kode: MIT, lihat [LICENSE](LICENSE).
 - Font: Hedvig Letters Serif dan Reddit Sans, SIL Open Font License (file lisensi ada di `app/fonts/`).

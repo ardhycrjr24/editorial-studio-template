@@ -17,9 +17,9 @@ const hedvig = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nama Studio — Studio perangkat lunak independen",
+  title: "Nama Studio: studio perangkat lunak independen",
   description:
-    "Template landing page studio perangkat lunak: satu halaman statis, Tailwind 4, animasi tanpa library.",
+    "Template landing page studio perangkat lunak: satu halaman statis, Tailwind 4, tanpa pustaka UI.",
   keywords: [
     "template landing page",
     "studio perangkat lunak",
@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${reddit.variable} ${hedvig.variable}`}>
-      <body className="grain">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

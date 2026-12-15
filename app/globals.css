@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f3eee4;
-  --color-card: #fbf8f2;
-  --color-ink: #17140f;
-  --color-ash: #5f5749;
-  --color-line: #d9cfbc;
-  --color-clay: #9a4420;
-  --color-pine: #23453b;
-  --color-sand: #e7ddc9;
+  --color-paper: #efe9dd;
+  --color-ink: #15130f;
+  --color-accent: #a2432a;
+  --color-muted: #625a4d;
+  --color-line: #d3c9b6;
+  --color-card: #f7f2e8;
+
   --font-sans: var(--font-reddit), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-hedvig), Georgia, "Times New Roman", serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 ::selection {
-  background: var(--color-clay);
-  color: var(--color-card);
+  background: var(--color-accent);
+  color: var(--color-paper);
 }
 
 html {
@@ -24,87 +26,40 @@ html {
 }
 
 body {
+  margin: 0;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* paper grain: satu lapis halus, tanpa gambar */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.35;
-  background-image: radial-gradient(rgba(23, 20, 15, 0.07) 1px, transparent 1px);
-  background-size: 3px 3px;
-  mix-blend-mode: multiply;
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+p {
+  text-wrap: pretty;
 }
 
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
+/* fokus keyboard: satu indikator, dipakai semua elemen interaktif */
+:where(a, button, summary, input):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
-  .marquee-track {
-    animation: none !important;
-  }
-}
-
-/* strip layanan bergerak pelan */
-.marquee {
-  overflow: hidden;
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-details.faq summary::-webkit-details-marker {
-  display: none;
-}
-
-details.faq summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-details.faq[open] .faq-plus {
-  transform: rotate(45deg);
 }
