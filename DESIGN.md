@@ -1,4 +1,4 @@
-# DESIGN.md — landing page template
+# DESIGN.md: landing page template
 
 Arah desain untuk template ini. Dibaca bersama `antislop` (filter) sebelum mengubah UI.
 
@@ -51,7 +51,7 @@ Tidak ada gradien, glow, atau blob. Kedalaman datang dari garis rambut dan white
 ## Larangan untuk template ini
 
 - Latar titik atau grid, marquee, dan animasi masuk.
-- Label kapital ber-tracking lebar seperti "01 — LAYANAN".
+- Label kapital ber-tracking lebar seperti "01 - LAYANAN".
 - Tiga kartu fitur yang identik, atau bento grid.
 - Jendela terminal palsu dengan tiga titik.
 - FAQ berisi pertanyaan generik.
