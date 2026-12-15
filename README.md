@@ -61,7 +61,7 @@ Setelah itu ganti `title` dan `description` di `app/layout.tsx`.
 
 ## Arah desain
 
-Baca [DESIGN.md](DESIGN.md). Ringkasnya: palet kertas dan tinta dengan satu aksen bata, serif untuk judul, sans humanis untuk teks, tanpa gradien, tanpa ikon dekoratif, tanpa animasi.
+Baca [DESIGN.md](DESIGN.md). Ringkasnya: kertas off-white (mendekati Cloud Dancer, Pantone 2026), tinta kebiruan, teal sebagai warna aksi (Transformative Teal, WGSN 2026), dan satu sorotan amber di judul. Serif untuk judul, sans humanis untuk teks, tanpa gradien, tanpa ikon dekoratif, tanpa animasi.
 Dials: **ENERGY 2 / RHYTHM 3 / MOTION 1**.
 
 ## Isi halaman

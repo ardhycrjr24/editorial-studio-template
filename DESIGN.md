@@ -13,15 +13,18 @@ Tenang, padat informasi, tanpa dekorasi yang tidak menjelaskan apa pun.
 Pemilik usaha kecil dan tim internal yang butuh aplikasi, otomatis, atau alat kerja.
 Mereka membaca cepat dan tidak percaya klaim tanpa bukti.
 
-## Palet (2 core + 1 aksen)
+## Palet (2 core + 2 aksen)
 
 | Token | Nilai | Alasan |
 |---|---|---|
-| `paper` | `#efe9dd` | Kertas, bukan putih aplikasi; memberi tekstur hangat tanpa gambar |
-| `ink` | `#15130f` | Teks utama; 15,9:1 di atas paper |
-| `accent` | `#a2432a` | Batu bata. Dipakai hanya untuk status dan satu garis bawah di hero |
-| `muted` | `#625a4d` | Teks sekunder; 5,9:1 di atas paper |
+| `paper` | `#F0EEE9` | Mendekati Cloud Dancer, Pantone Color of the Year 2026. Off-white hangat, bukan putih aplikasi |
+| `ink` | `#10181A` | Hitam kebiruan tipis; 15,5:1 di atas paper |
+| `teal` | `#0F5C63` | Transformative Teal, warna tahun versi WGSN dan Coloro. 6,6:1 di atas paper, aman untuk teks dan tombol |
+| `amber` | `#E8A838` | Satu-satunya sorotan: penanda stabilo di judul. Teks di atasnya selalu tinta (8,6:1) |
+| `muted` | `#56625F` | Teks sekunder; 5,5:1 di atas paper |
+| `line` | `#D8D3C9` | Garis rambut, bukan teks |
 
+Sumber arah: Pantone Color of the Year 2026 (Cloud Dancer) dan WGSN/Coloro 2026 (Transformative Teal).
 Tidak ada gradien, glow, atau blob. Kedalaman datang dari garis rambut dan whitespace.
 
 ## Tipografi

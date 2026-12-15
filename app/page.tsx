@@ -77,7 +77,7 @@ export default function Page() {
           </nav>
           <a
             href={KONTAK}
-            className="border border-ink bg-ink px-4 py-2.5 text-[14px] text-paper transition-colors hover:border-accent hover:bg-accent"
+            className="border border-teal bg-teal px-4 py-2.5 text-[14px] text-paper transition-colors hover:border-ink hover:bg-ink"
           >
             Hubungi kami
           </a>
@@ -87,7 +87,7 @@ export default function Page() {
       <main id="atas">
         <section className="mx-auto max-w-[68rem] px-6 pt-20 pb-16">
           <h1 className="max-w-[48rem] font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-[1.03]">
-            Perangkat lunak yang dikerjakan sampai selesai.
+            Perangkat lunak yang dikerjakan <mark className="bg-amber px-1.5 text-ink">sampai selesai.</mark>
           </h1>
 
           <div className="mt-12 grid gap-10 border-t border-line pt-8 sm:grid-cols-[1.05fr_0.95fr] sm:gap-16">
@@ -99,13 +99,13 @@ export default function Page() {
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <a
                   href={KONTAK}
-                  className="border border-ink bg-ink px-5 py-2.5 text-[15px] text-paper transition-colors hover:border-accent hover:bg-accent"
+                  className="border border-teal bg-teal px-5 py-2.5 text-[15px] text-paper transition-colors hover:border-ink hover:bg-ink"
                 >
                   Ceritakan proyek Anda
                 </a>
                 <a
                   href="#karya"
-                  className="text-[15px] underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-accent"
+                  className="text-[15px] underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-teal"
                 >
                   Lihat yang sudah dikerjakan
                 </a>
@@ -118,7 +118,7 @@ export default function Page() {
                 {dikerjakan.map((d) => (
                   <li key={d.nama} className="flex items-baseline justify-between gap-4 py-3">
                     <span className="text-[15px]">{d.nama}</span>
-                    <span className={d.status === "dipakai" ? "text-[14px] text-muted" : "text-[14px] text-accent"}>
+                    <span className={d.status === "dipakai" ? "text-[14px] text-muted" : "text-[14px] text-teal"}>
                       {d.status}
                     </span>
                   </li>
@@ -186,7 +186,7 @@ export default function Page() {
                   <a href={SITUS} className="group grid gap-3 py-8 sm:grid-cols-[2.5rem_1fr_11rem] sm:gap-8">
                     <span className="text-[14px] text-muted">{String(i + 1).padStart(2, "0")}</span>
                     <div>
-                      <h3 className="font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-snug transition-colors group-hover:text-accent">
+                      <h3 className="font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-snug transition-colors group-hover:text-teal">
                         {k.nama}
                       </h3>
                       <p className="mt-2 max-w-[42rem] text-muted">{k.d}</p>

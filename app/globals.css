@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #efe9dd;
-  --color-ink: #15130f;
-  --color-accent: #a2432a;
-  --color-muted: #625a4d;
-  --color-line: #d3c9b6;
-  --color-card: #f7f2e8;
+  --color-paper: #f0eee9;
+  --color-ink: #10181a;
+  --color-teal: #0f5c63;
+  --color-amber: #e8a838;
+  --color-muted: #56625f;
+  --color-line: #d8d3c9;
+  --color-card: #f7f5f0;
 
   --font-sans: var(--font-reddit), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-hedvig), Georgia, "Times New Roman", serif;
@@ -17,7 +18,7 @@
 }
 
 ::selection {
-  background: var(--color-accent);
+  background: var(--color-teal);
   color: var(--color-paper);
 }
 
@@ -49,7 +50,7 @@ p {
 
 /* fokus keyboard: satu indikator, dipakai semua elemen interaktif */
 :where(a, button, summary, input):focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-teal);
   outline-offset: 3px;
   border-radius: 2px;
 }
