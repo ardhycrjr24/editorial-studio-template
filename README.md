@@ -10,18 +10,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/build-lolos-23453b?style=flat-square&labelColor=2b2b2b" alt="build" />
   <img src="https://img.shields.io/badge/license-MIT-23453b?style=flat-square&labelColor=2b2b2b" alt="license" />
   <img src="https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=2b2b2b" alt="Next.js" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=2b2b2b" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white&labelColor=2b2b2b" alt="TypeScript" />
   <img src="https://img.shields.io/badge/static_export-aktif-9a4420?style=flat-square&labelColor=2b2b2b" alt="static export" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/responsif-390px_%E2%9C%93-23453b?style=flat-square&labelColor=2b2b2b" alt="responsif" />
-  <img src="https://img.shields.io/badge/animasi-tanpa_library-9a4420?style=flat-square&labelColor=2b2b2b" alt="tanpa library animasi" />
-  <img src="https://img.shields.io/badge/font-lokal-5f5749?style=flat-square&labelColor=2b2b2b" alt="font lokal" />
 </p>
 
 <p align="center"><sub>Template landing page studio perangkat lunak — isi kosong, siap diganti. Next.js 16 · React 19 · Tailwind CSS 4 · TypeScript.</sub></p>
