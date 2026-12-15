@@ -1,5 +1,12 @@
 import Reveal from "@/components/Reveal";
 
+// ---------------------------------------------------------------------------
+// Ganti bagian ini dengan isi studio Anda.
+// ---------------------------------------------------------------------------
+const BRAND = "Nama Studio";
+const KONTAK = "#"; // ganti dengan URL halaman kontak atau "mailto:halo@domainanda.id"
+const SITUS = "#"; // ganti dengan URL situs utama
+
 const layanan = [
   {
     n: "01",
@@ -30,26 +37,32 @@ const proses = [
 
 const karya = [
   {
-    tag: "SOFTWARE · AI",
-    nama: "Macmo",
-    d: "AI Agent Command Center untuk macOS. Ditulis dengan Swift dan SwiftUI.",
-    meta: "Swift · SwiftUI · 2026",
-    status: "Dalam pengembangan",
+    tag: "KATEGORI",
+    nama: "Proyek Satu",
+    d: "Satu atau dua kalimat tentang proyek ini: masalahnya, yang dikerjakan, dan hasilnya.",
+    meta: "Teknologi · Tahun",
+    status: "Contoh",
   },
   {
-    tag: "AI · DEVELOPER TOOLS",
-    nama: "NexusRouter",
-    d: "Gateway AI yang bisa di-host sendiri untuk routing dan pengelolaan request LLM.",
-    meta: "Go · Docker · 2026",
-    status: "Dalam pengembangan",
+    tag: "KATEGORI",
+    nama: "Proyek Dua",
+    d: "Satu atau dua kalimat tentang proyek ini: masalahnya, yang dikerjakan, dan hasilnya.",
+    meta: "Teknologi · Tahun",
+    status: "Contoh",
   },
   {
-    tag: "SOFTWARE",
-    nama: "SIMA Mini CBT",
-    d: "Sistem ujian sekolah: bank soal, sesi ujian, dan penilaian.",
-    meta: "Laravel · Livewire · 2026",
-    status: "Dipakai",
+    tag: "KATEGORI",
+    nama: "Proyek Tiga",
+    d: "Satu atau dua kalimat tentang proyek ini: masalahnya, yang dikerjakan, dan hasilnya.",
+    meta: "Teknologi · Tahun",
+    status: "Contoh",
   },
+];
+
+const proyekBerjalan = [
+  ["PROYEK SATU", "Ringkasan singkat proyek pertama", "Teknologi · Tahun", "DALAM PENGEMBANGAN"],
+  ["PROYEK DUA", "Ringkasan singkat proyek kedua", "Teknologi · Tahun", "DALAM PENGEMBANGAN"],
+  ["PROYEK TIGA", "Ringkasan singkat proyek ketiga", "Teknologi · Tahun", "DIPAKAI"],
 ];
 
 const faq = [
@@ -99,7 +112,7 @@ export default function Page() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <a href="#atas" className="flex items-center gap-2.5 font-semibold tracking-tight">
             <Mark />
-            <span>anak terubuk dev</span>
+            <span>{BRAND}</span>
           </a>
           <nav className="hidden items-center gap-7 text-sm text-ash md:flex" aria-label="Utama">
             <a className="hover:text-ink" href="#layanan">Layanan</a>
@@ -108,7 +121,7 @@ export default function Page() {
             <a className="hover:text-ink" href="#tanya">Tanya</a>
           </nav>
           <a
-            href="https://anakterubuk.tech/contact"
+            href={KONTAK}
             className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-card transition-colors hover:bg-clay"
           >
             Hubungi kami
@@ -124,8 +137,8 @@ export default function Page() {
               Perangkat lunak yang dikerjakan sampai selesai.
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ash">
-              Anak Terubuk Dev adalah studio perangkat lunak independen. Kami membangun aplikasi web, otomasi, dan alat
-              internal yang benar-benar dipakai — bukan demo yang dihentikan setelah peluncuran.
+              {BRAND} adalah studio perangkat lunak independen. Kami membangun aplikasi web, otomasi, dan alat internal
+              yang benar-benar dipakai — bukan demo yang dihentikan setelah peluncuran.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
@@ -165,11 +178,7 @@ export default function Page() {
                 </span>
               </div>
               <ol className="divide-y divide-line">
-                {[
-                  ["MACMO", "AI Agent Command Center untuk macOS", "Swift · SwiftUI", "DALAM PENGEMBANGAN"],
-                  ["NEXUSROUTER", "Gateway AI self-hostable untuk request LLM", "Go · Docker", "DALAM PENGEMBANGAN"],
-                  ["SIMA MINI CBT", "Sistem ujian sekolah", "Laravel · Livewire", "DIPAKAI"],
-                ].map(([nama, d, meta, status]) => (
+                {proyekBerjalan.map(([nama, d, meta, status]) => (
                   <li key={nama} className="px-4 py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                       <span className="font-mono text-xs tracking-[0.14em]">{nama}</span>
@@ -183,9 +192,6 @@ export default function Page() {
                 ))}
               </ol>
             </div>
-            <p className="mt-3 font-mono text-xs text-ash">
-              Semua proyek ditulis dan dirawat sendiri — bukan daftar portofolio hasil templat.
-            </p>
           </Reveal>
         </section>
 
@@ -256,7 +262,7 @@ export default function Page() {
             {karya.map((k, i) => (
               <Reveal key={k.nama} delay={i * 90} as="article">
                 <a
-                  href="https://anakterubuk.tech"
+                  href={SITUS}
                   className="flex h-full flex-col rounded-2xl border border-line bg-card p-6 transition-colors hover:border-ink/40"
                 >
                   <span className="font-mono text-xs tracking-[0.16em] text-ash">{k.tag}</span>
@@ -306,7 +312,7 @@ export default function Page() {
               </h2>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href="https://anakterubuk.tech/contact"
+                  href={KONTAK}
                   className="rounded-full bg-card px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-sand"
                 >
                   Buka halaman kontak
@@ -324,15 +330,15 @@ export default function Page() {
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
             <Mark />
-            <span className="font-semibold tracking-tight">anak terubuk dev</span>
+            <span className="font-semibold tracking-tight">{BRAND}</span>
           </div>
           <nav className="flex flex-wrap gap-5 text-sm text-ash" aria-label="Footer">
             <a className="hover:text-ink" href="#layanan">Layanan</a>
             <a className="hover:text-ink" href="#karya">Karya</a>
             <a className="hover:text-ink" href="#tanya">Tanya</a>
-            <a className="hover:text-ink" href="https://anakterubuk.tech">anakterubuk.tech</a>
+            <a className="hover:text-ink" href={SITUS}>situs utama</a>
           </nav>
-          <p className="font-mono text-xs text-ash">© 2026 Anak Terubuk Dev</p>
+          <p className="font-mono text-xs text-ash">© 2026 {BRAND}</p>
         </div>
       </footer>
     </div>

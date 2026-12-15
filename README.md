@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Anak Terubuk Dev — landing page" width="100%" />
+  <img src="docs/banner.png" alt="Template landing page studio" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://anakterubuk.tech"><b>Website</b></a> ·
-  <a href="https://anakterubuk.tech/contact"><b>Kontak</b></a> ·
-  <a href="https://github.com/ardhycrjr24"><b>GitHub</b></a> ·
+  <a href="#cepat-mulai"><b>Cepat mulai</b></a> ·
+  <a href="#kustomisasi"><b>Kustomisasi</b></a> ·
+  <a href="#deploy"><b>Deploy</b></a> ·
   <a href="LICENSE"><b>Lisensi</b></a>
 </p>
 
@@ -19,12 +19,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/website-anakterubuk.tech-23453b?style=flat-square" alt="website" />
-  <img src="https://img.shields.io/badge/kontak-halaman_kontak-9a4420?style=flat-square" alt="kontak" />
   <img src="https://img.shields.io/badge/responsif-390px_%E2%9C%93-23453b?style=flat-square&labelColor=2b2b2b" alt="responsif" />
+  <img src="https://img.shields.io/badge/animasi-tanpa_library-9a4420?style=flat-square&labelColor=2b2b2b" alt="tanpa library animasi" />
+  <img src="https://img.shields.io/badge/font-lokal-5f5749?style=flat-square&labelColor=2b2b2b" alt="font lokal" />
 </p>
 
-<p align="center"><sub>Dibangun dari nol — bukan turunan template. Next.js 16 · React 19 · Tailwind CSS 4 · TypeScript.</sub></p>
+<p align="center"><sub>Template landing page studio perangkat lunak — isi kosong, siap diganti. Next.js 16 · React 19 · Tailwind CSS 4 · TypeScript.</sub></p>
 
 ---
 
@@ -33,8 +33,36 @@
 ![Tampilan desktop penuh](docs/preview-desktop.png)
 
 <p align="center">
-  <img src="docs/preview-mobile.png" alt="Tampilan mobile" width="320" />
+  <img src="docs/preview-mobile.png" alt="Tampilan mobile" width="300" />
 </p>
+
+## Cepat mulai
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:3000
+```
+
+Lalu ganti isi di satu tempat: `app/page.tsx`.
+
+| Konstanta (atas `app/page.tsx`) | Isi |
+|---|---|
+| `BRAND` | Nama studio, dipakai di header, paragraf hero, footer, hak cipta |
+| `KONTAK` | URL tombol "Hubungi kami" dan CTA penutup (mis. `https://domainanda.id/kontak` atau `mailto:`) |
+| `SITUS` | URL tautan proyek dan tautan "situs utama" di footer |
+| `layanan`, `proses`, `karya`, `proyekBerjalan`, `faq`, `strip` | Semua teks section |
+
+Lalu ganti `title` dan `description` di `app/layout.tsx`.
+
+## Fitur
+
+- **Statis penuh** — `output: "export"`, hasil build di `out/`; tanpa server, database, API, atau environment variable.
+- **Animasi tanpa library** — `components/Reveal.tsx`: `IntersectionObserver` + CSS transition; menghormati `prefers-reduced-motion`.
+- **Font lokal** — Hedvig Letters Serif + Reddit Sans, di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts.
+- **Token terpusat** — warna, font, dan radius di blok `@theme` pada `app/globals.css`.
+- **Kontras terukur** — teks utama 15,9:1, teks sekunder 6,2:1, aksen 5,6:1 (semua ≥ WCAG AA).
+- **JavaScript klien minimal** — hanya komponen Reveal yang `"use client"`.
+- **Responsif** — diuji 1440×900 dan 390×844 tanpa overflow horizontal.
 
 ## Isi halaman
 
@@ -43,45 +71,32 @@
 | Header | Merek + navigasi + tombol **Hubungi kami**, sticky dengan latar blur |
 | Hero | Headline serif, ringkasan studio, 2 CTA, 3 data singkat, panel **PROYEK BERJALAN** |
 | Strip layanan | Marquee pelan, berhenti saat hover, diam saat `prefers-reduced-motion` |
-| 01 — Layanan | Aplikasi web · Otomasi & integrasi · Alat internal & eksperimen AI |
-| 02 — Proses | Empat langkah: Dengar, Rencana, Bangun, Serah |
-| 03 — Karya | Macmo · NexusRouter · SIMA Mini CBT |
-| 04 — Tanya | Empat FAQ dengan `<details>` native (tanpa JavaScript) |
-| CTA penutup | Kartu gelap *"Ceritakan masalahnya. Kami balas dengan pertanyaan."* |
-| Footer | Merek, navigasi, tautan ke anakterubuk.tech, hak cipta |
+| 01 — Layanan | Tiga kartu layanan dengan chip teknologi |
+| 02 — Proses | Empat langkah bernomor |
+| 03 — Karya | Tiga kartu proyek (placeholder) |
+| 04 — Tanya | Empat FAQ dengan `<details>` native, tanpa JavaScript |
+| CTA penutup | Kartu gelap ajakan menghubungi |
+| Footer | Merek, navigasi, tautan situs, hak cipta |
 
-## Fitur
-
-- **Statis penuh** — `output: "export"`, hasil build di `out/`; tidak ada server, database, API, atau environment variable.
-- **Animasi tanpa library** — `components/Reveal.tsx`: `IntersectionObserver` + CSS transition; menghormati `prefers-reduced-motion`.
-- **Font lokal** — Hedvig Letters Serif + Reddit Sans di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts.
-- **Token terpusat** — warna, font, dan radius ada di blok `@theme` di `app/globals.css`.
-- **Kontras terukur** — teks utama 15,9:1, teks sekunder 6,2:1, aksen 5,6:1 (semua ≥ WCAG AA).
-- **JavaScript klien minimal** — hanya komponen Reveal yang `"use client"`.
-
-## Menjalankan
-
-Butuh Node 20.9+ dan pnpm.
+## Kustomisasi
 
 ```bash
-pnpm install
-pnpm dev          # http://localhost:3000
 pnpm build        # hasil statis di out/
 pnpm typecheck    # tsc --noEmit
+npx serve out     # pratinjau hasil build
 ```
 
-Pratinjau hasil build:
-
-```bash
-npx serve out     # atau: python3 -m http.server 8000 --directory out
-```
+- **Warna** — token `@theme` di `app/globals.css`: `paper`, `card`, `ink`, `ash`, `line`, `clay`, `pine`, `sand`.
+- **Font** — ganti file di `app/fonts/`, sesuaikan `localFont` di `app/layout.tsx`.
+- **Banner README** — sunting `docs/banner.html`, buka lewat server statis, ambil screenshot 1280×520.
+- **Contoh project** — tiga entri di `karya` dan `proyekBerjalan` adalah placeholder; ganti dengan proyek Anda atau hapus section-nya.
 
 ## Struktur
 
 ```
 app/
   layout.tsx        metadata, font lokal, <html lang="id">
-  page.tsx          seluruh section; data (layanan, proses, karya, faq) di bagian atas
+  page.tsx          seluruh section; konfigurasi & daftar teks di bagian atas
   globals.css       token @theme, grain, reveal, marquee, FAQ
   not-found.tsx     404
   fonts/            woff2 + lisensi OFL
@@ -92,14 +107,6 @@ docs/
   preview-hero.png · preview-desktop.png · preview-mobile.png
 ```
 
-## Mengubah isi
-
-- **Teks & daftar** — array `layanan`, `proses`, `karya`, `faq`, `strip` di bagian atas `app/page.tsx`.
-- **Warna** — token `@theme` di `app/globals.css`: `paper`, `card`, `ink`, `ash`, `line`, `clay`, `pine`, `sand`.
-- **Kontak** — tautan CTA mengarah ke `https://anakterubuk.tech/contact`.
-- **Font** — ganti file di `app/fonts/`, sesuaikan `localFont` di `app/layout.tsx`.
-- **Banner README** — sunting `docs/banner.html`, buka lewat server statis, ambil screenshot 1280×320.
-
 ## Deploy
 
 Build menghasilkan folder `out/` yang bisa diunggah ke host statis mana pun (Cloudflare Pages, Netlify, GitHub Pages). Tidak ada environment variable.
@@ -108,5 +115,3 @@ Build menghasilkan folder `out/` yang bisa diunggah ke host statis mana pun (Clo
 
 - Kode: MIT — lihat [LICENSE](LICENSE).
 - Font: Hedvig Letters Serif dan Reddit Sans, SIL Open Font License (file lisensi ada di `app/fonts/`).
-
-Konten di halaman ini ditulis untuk Anak Terubuk Dev. Tidak ada aset, kode, atau copy dari template pihak ketiga.

@@ -17,11 +17,11 @@ const hedvig = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Anak Terubuk Dev — Studio perangkat lunak independen",
+  title: "Nama Studio — Studio perangkat lunak independen",
   description:
-    "Studio perangkat lunak independen. Aplikasi web, otomasi, dan alat internal yang benar-benar dipakai.",
+    "Template landing page studio perangkat lunak: satu halaman statis, Tailwind 4, animasi tanpa library.",
   keywords: [
-    "Anak Terubuk Dev",
+    "template landing page",
     "studio perangkat lunak",
     "jasa pembuatan aplikasi",
     "Laravel",
