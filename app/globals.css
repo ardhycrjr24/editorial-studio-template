@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  /* primitif: satu nilai, satu nama hue */
   --color-paper: #f0eee9;
   --color-ink: #10181a;
   --color-teal: #0f5c63;
@@ -8,6 +9,18 @@
   --color-muted: #56625f;
   --color-line: #d8d3c9;
   --color-card: #f7f5f0;
+
+  /* semantik: nama peran, hanya ini yang dipakai komponen */
+  --color-canvas: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-muted);
+  --color-accent: var(--color-teal);
+  --color-on-accent: var(--color-paper);
+  --color-highlight: var(--color-amber);
+  --color-surface: var(--color-card);
+  --color-separator: var(--color-line);
+  --color-inverse: var(--color-ink);
+  --color-on-inverse: var(--color-paper);
 
   --font-sans: var(--font-reddit), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-hedvig), Georgia, "Times New Roman", serif;
@@ -18,8 +31,8 @@
 }
 
 ::selection {
-  background: var(--color-teal);
-  color: var(--color-paper);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 html {
@@ -28,8 +41,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  background: var(--color-canvas);
+  color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.65;
@@ -50,7 +65,7 @@ p {
 
 /* fokus keyboard: satu indikator, dipakai semua elemen interaktif */
 :where(a, button, summary, input):focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 2px;
 }

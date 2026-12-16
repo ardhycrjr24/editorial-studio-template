@@ -27,6 +27,13 @@ Mereka membaca cepat dan tidak percaya klaim tanpa bukti.
 Sumber arah: Pantone Color of the Year 2026 (Cloud Dancer) dan WGSN/Coloro 2026 (Transformative Teal).
 Tidak ada gradien, glow, atau blob. Kedalaman datang dari garis rambut dan whitespace.
 
+Dua tingkat token (mengikuti `better-colors`):
+
+- **Primitif** (nama per hue): `paper`, `ink`, `teal`, `amber`, `muted`, `line`, `card`. Tidak dipakai di komponen.
+- **Semantik** (nama per peran): `canvas`, `surface`, `text`, `text-muted`, `accent`, `on-accent`, `highlight`, `separator`, `inverse`, `on-inverse`. Hanya tingkat ini yang boleh muncul di `page.tsx`.
+
+Kalau sebuah peran belum punya token, tambahkan token, jangan meminjam milik peran lain.
+
 ## Tipografi
 
 - **Display:** Hedvig Letters Serif. Alasan: huruf berkait memberi rasa dokumen cetak, bukan produk digital generik.
