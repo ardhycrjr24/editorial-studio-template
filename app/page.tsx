@@ -105,7 +105,7 @@ export default function Page() {
                 </a>
                 <a
                   href="#karya"
-                  className="text-[15px] underline decoration-separator decoration-1 underline-offset-4 transition-colors hover:decoration-teal"
+                  className="tap-target text-[15px] underline decoration-separator decoration-1 underline-offset-4 transition-colors hover:decoration-accent"
                 >
                   Lihat yang sudah dikerjakan
                 </a>

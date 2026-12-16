@@ -39,7 +39,15 @@ Kalau sebuah peran belum punya token, tambahkan token, jangan meminjam milik per
 - **Display:** Hedvig Letters Serif. Alasan: huruf berkait memberi rasa dokumen cetak, bukan produk digital generik.
 - **Body:** Reddit Sans. Alasan: humanis, lebar huruf nyaman untuk paragraf panjang, dan bukan Inter/Geist.
 - **Tanpa monospace.** Label teknis ditulis dengan sans kecil berhuruf kapital normal, tanpa tracking lebar.
-- Skala: h1 `clamp(2.6rem, 6vw, 4.4rem)`, h2 `clamp(1.7rem, 3vw, 2.4rem)`, body 17px/1.65, kecil 14px.
+- Skala: h1 `clamp(2.6rem, 6vw, 4.4rem)`, h2 `clamp(1.7rem, 3vw, 2.4rem)`, body 1.0625rem/1.65 (17px pada akar 16px), kecil 14px.
+- Lebar baca paragraf dijaga sekitar 60 karakter lewat batas `max-w-[34rem]` sampai `max-w-[42rem]`.
+- Judul memakai `text-wrap: balance`, paragraf `text-wrap: pretty`.
+
+## Sentuhan
+
+- `-webkit-tap-highlight-color: transparent` dan `touch-action: manipulation` di `body`.
+- Semua tautan dan tombol minimal 44px saat lebar layar ≤640px, diukur di browser (12 elemen, tidak ada yang di bawah 44px).
+- Fokus keyboard terlihat: outline 2px aksen, offset 3px.
 
 ## Dials
 
