@@ -10,26 +10,19 @@ const reddit = localFont({
   weight: "200 900",
 });
 
-const hedvig = localFont({
-  src: "./fonts/hedvig-letters-serif-latin-400-normal.woff2",
-  variable: "--font-hedvig",
-  display: "swap",
-  weight: "400",
-});
-
 export const metadata: Metadata = {
   title: `${site.name}: ${site.tagline}`,
   description: site.hero.intro,
-  keywords: ["template landing page", "studio perangkat lunak", "Next.js", "Tailwind CSS", "editorial"],
+  keywords: ["template landing page", "studio perangkat lunak", "Next.js", "Tailwind CSS", "dark"],
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f0eee9",
+  themeColor: "#0c0e0d",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${reddit.variable} ${hedvig.variable}`}>
+    <html lang="id" className={reddit.variable}>
       <body>{children}</body>
     </html>
   );

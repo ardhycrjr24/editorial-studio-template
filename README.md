@@ -26,7 +26,7 @@
 
 | | |
 |---|---|
-| **Jenis** | Landing page studio satu halaman, gaya editorial cetak |
+| **Jenis** | Landing page studio satu halaman, gaya terminal press (gelap editorial) |
 | **Cocok untuk** | Studio perangkat lunak, agensi desain kecil, konsultan independen, portofolio studio |
 | **Tidak cocok untuk** | Toko online, dashboard, aplikasi multi-halaman, blog |
 | **Isi section** | Header, hero + status proyek, layanan, proses, karya, tanya, ajakan, footer |
@@ -79,10 +79,11 @@ Setiap daftar yang dikosongkan otomatis tidak dirender, jadi template tetap rapi
 - **Config-driven**: satu file untuk seluruh isi, komponen tidak perlu disentuh.
 - **Statis penuh**: `output: "export"`, hasil build di `out/`; tanpa server, database, API, atau environment variable.
 - **Tanpa JavaScript klien**: tidak ada komponen `"use client"`; FAQ memakai `<details>` native.
-- **Font lokal**: Hedvig Letters Serif dan Reddit Sans di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts.
-- **Token dua tingkat**: primitif (`paper`, `ink`, `teal`, `amber`) dan semantik (`canvas`, `text`, `accent`, `on-accent`, `highlight`, `separator`, `inverse`). Komponen hanya memakai yang semantik.
-- **Kontras terukur**: teks 15,5:1, sekunder 5,5:1, aksen 6,6:1, teks di atas aksen 6,6:1, semuanya di atas WCAG AA.
+- **Satu font lokal**: Reddit Sans di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts. Monospace memakai stack sistem, hanya untuk label data.
+- **Token dua tingkat**: primitif (`ink-950`, `ink-900`, `bone`, `moss`, `vermilion`, `hairline`) dan semantik (`canvas`, `surface`, `text`, `text-muted`, `accent`, `on-accent`, `separator`). Komponen hanya memakai yang semantik.
+- **Kontras terukur di latar gelap**: teks 16,11:1, sekunder 7,86:1, aksen 6,21:1, teks di atas aksen 6,21:1. Semua di atas WCAG AA.
 - **Aksesibilitas**: fokus keyboard 2px aksen, tap target minimal 44px di layar ≤640px, `lang="id"`, `text-wrap: balance` dan `pretty`.
+- **Gaya**: terminal press, gelap, satu aksen vermilion; tanpa gradien, kaca, bayangan, atau sudut membulat.
 - **Responsif**: diuji 1440×900 dan 390×844 tanpa overflow horizontal.
 
 ## Kustomisasi
@@ -113,4 +114,4 @@ Build menghasilkan folder `out/` yang bisa diunggah ke host statis mana pun (Clo
 ## Lisensi dan kredit
 
 - Kode: MIT, lihat [LICENSE](LICENSE).
-- Font: Hedvig Letters Serif dan Reddit Sans, SIL Open Font License (file lisensi ada di `app/fonts/`).
+- Font: Reddit Sans, SIL Open Font License (`app/fonts/RedditSans-OFL.txt`).

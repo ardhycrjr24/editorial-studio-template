@@ -1,32 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  /* primitif: satu nilai, satu nama hue */
-  --color-paper: #f0eee9;
-  --color-ink: #10181a;
-  --color-teal: #0f5c63;
-  --color-amber: #e8a838;
-  --color-muted: #56625f;
-  --color-line: #d8d3c9;
-  --color-card: #f7f5f0;
+  /* primitif */
+  --color-ink-950: #0c0e0d;
+  --color-ink-900: #141816;
+  --color-bone: #edeae2;
+  --color-moss: #a0a79f;
+  --color-vermilion: #ff5a1f;
+  --color-hairline: #2a302c;
 
-  /* semantik: nama peran, hanya ini yang dipakai komponen */
-  --color-canvas: var(--color-paper);
-  --color-text: var(--color-ink);
-  --color-text-muted: var(--color-muted);
-  --color-accent: var(--color-teal);
-  --color-on-accent: var(--color-paper);
-  --color-highlight: var(--color-amber);
-  --color-surface: var(--color-card);
-  --color-separator: var(--color-line);
-  --color-inverse: var(--color-ink);
-  --color-on-inverse: var(--color-paper);
+  /* semantik: hanya ini yang dipakai komponen */
+  --color-canvas: var(--color-ink-950);
+  --color-surface: var(--color-ink-900);
+  --color-text: var(--color-bone);
+  --color-text-muted: var(--color-moss);
+  --color-accent: var(--color-vermilion);
+  --color-on-accent: var(--color-ink-950);
+  --color-separator: var(--color-hairline);
 
   --font-sans: var(--font-reddit), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-hedvig), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -41,21 +39,22 @@ html {
 
 body {
   margin: 0;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
   background: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -63,29 +62,20 @@ p {
   text-wrap: pretty;
 }
 
-/* fokus keyboard: satu indikator, dipakai semua elemen interaktif */
 :where(a, button, summary, input):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-  }
-}
-/* Tap target minimal 44px di layar kecil (mobile-native) */
-@media (max-width: 640px) {
-  header a,
-  footer a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
 }
 
