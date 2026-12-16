@@ -46,8 +46,18 @@ Kalau sebuah peran belum punya token, tambahkan token, jangan meminjam milik per
 ## Sentuhan
 
 - `-webkit-tap-highlight-color: transparent` dan `touch-action: manipulation` di `body`.
-- Semua tautan dan tombol minimal 44px saat lebar layar ≤640px, diukur di browser (12 elemen, tidak ada yang di bawah 44px).
+- Semua tautan dan tombol minimal 44px saat lebar layar ≤640px, diukur di browser (21 elemen, tidak ada yang di bawah 44px).
 - Fokus keyboard terlihat: outline 2px aksen, offset 3px.
+
+## Tata letak
+
+Struktur katalog cetak: **rail kiri 16rem** berisi merek, indeks bernomor (01 sampai 04), email, dan tahun; **kolom isi** mengambil sisa lebar. Rail menempel (`sticky`) setinggi viewport saat halaman digulir.
+
+- Di bawah `lg`, rail berubah jadi header: merek, tombol Hubungi, lalu navigasi mendatar yang bisa digeser.
+- Tiap bagian dimulai dengan nomor besar (01 sampai 04) di kolom sempit, judul di kolom tengah, isi di kolom lebar. Ini yang membedakan komposisi antar bagian.
+- Bagian karya memakai baris selebar halaman; hover memberi latar `surface` dan judul menjadi aksen.
+- Penutup memakai blok `inverse` penuh dengan label kecil "Kolofon", meniru halaman kolofon di buku cetak.
+- Lebar isi tidak lagi dipusatkan `max-w` di tengah, tapi mengikuti grid rail + kolom, dengan batas baca di tiap paragraf.
 
 ## Dials
 
