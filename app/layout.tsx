@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { site } from "@/site.config";
 
 const reddit = localFont({
   src: "./fonts/reddit-sans-latin-wght-normal.woff2",
@@ -17,21 +18,13 @@ const hedvig = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nama Studio: studio perangkat lunak independen",
-  description:
-    "Template landing page studio perangkat lunak: satu halaman statis, Tailwind 4, tanpa pustaka UI.",
-  keywords: [
-    "template landing page",
-    "studio perangkat lunak",
-    "jasa pembuatan aplikasi",
-    "Laravel",
-    "Next.js",
-    "otomasi",
-  ],
+  title: `${site.name}: ${site.tagline}`,
+  description: site.hero.intro,
+  keywords: ["template landing page", "studio perangkat lunak", "Next.js", "Tailwind CSS", "editorial"],
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3eee4",
+  themeColor: "#f0eee9",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

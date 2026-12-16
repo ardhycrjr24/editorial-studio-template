@@ -1,9 +1,10 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Template landing page studio" width="100%" />
+  <img src="docs/banner.png" alt="Editorial Studio Template" width="100%" />
 </p>
 
 <p align="center">
   <a href="#cepat-mulai"><b>Cepat mulai</b></a> ·
+  <a href="#isi-config"><b>Isi config</b></a> ·
   <a href="#kustomisasi"><b>Kustomisasi</b></a> ·
   <a href="#deploy"><b>Deploy</b></a> ·
   <a href="LICENSE"><b>Lisensi</b></a>
@@ -17,9 +18,20 @@
   <img src="https://img.shields.io/badge/static_export-aktif-9a4420?style=flat-square&labelColor=2b2b2b" alt="static export" />
 </p>
 
-<p align="center"><sub>Template landing page studio perangkat lunak, isi kosong dan siap diganti.</sub></p>
+<p align="center"><sub><b>Editorial Studio Template</b> · landing page satu halaman bergaya editorial untuk studio, agensi kecil, atau konsultan independen. Semua isi diatur dari satu file config.</sub></p>
 
 ---
+
+## Jenis template
+
+| | |
+|---|---|
+| **Jenis** | Landing page studio satu halaman, gaya editorial cetak |
+| **Cocok untuk** | Studio perangkat lunak, agensi desain kecil, konsultan independen, portofolio studio |
+| **Tidak cocok untuk** | Toko online, dashboard, aplikasi multi-halaman, blog |
+| **Isi section** | Header, hero + status proyek, layanan, proses, karya, tanya, ajakan, footer |
+| **Dikendalikan dari** | `site.config.ts` (satu file, tanpa menyentuh komponen) |
+| **Output** | Statis penuh (`out/`), tanpa server, database, atau environment variable |
 
 ## Tampilan
 
@@ -36,71 +48,61 @@ pnpm install
 pnpm dev          # http://localhost:3000
 ```
 
-Lalu ganti isi di satu tempat: `app/page.tsx`.
-
-| Konstanta (atas `app/page.tsx`) | Isi |
-|---|---|
-| `BRAND` | Nama studio, dipakai di header, paragraf hero, footer |
-| `EMAIL` | Alamat email yang tampil di blok ajakan |
-| `KONTAK` | Tautan tombol, default `mailto:` dari `EMAIL` |
-| `SITUS` | Tautan tiap baris proyek |
-| `dikerjakan`, `layanan`, `proses`, `karya` | Semua teks section |
-
-Setelah itu ganti `title` dan `description` di `app/layout.tsx`.
-
-## Fitur
-
-- **Statis penuh**: `output: "export"`, hasil build di `out/`; tanpa server, database, API, atau environment variable.
-- **Tanpa JavaScript klien**: tidak ada komponen `"use client"`; semua interaksi memakai CSS dan elemen native.
-- **Font lokal**: Hedvig Letters Serif dan Reddit Sans di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts.
-- **Token terpusat**: warna dan font di blok `@theme` pada `app/globals.css`.
-- **Kontras terukur**: teks utama 15,4:1, teks sekunder 5,6:1, aksen 5,2:1, semuanya di atas WCAG AA.
-- **Fokus keyboard terlihat**: outline 2px aksen dengan offset 3px pada semua elemen interaktif.
-- **Tap target**: tombol 45 sampai 47 px, di atas batas 44 px.
-- **Responsif**: diuji pada 1440×900 dan 390×844 tanpa overflow horizontal.
-
-## Arah desain
-
-Baca [DESIGN.md](DESIGN.md). Ringkasnya: kertas off-white (mendekati Cloud Dancer, Pantone 2026), tinta kebiruan, teal sebagai warna aksi (Transformative Teal, WGSN 2026), dan satu sorotan amber di judul. Serif untuk judul, sans humanis untuk teks, tanpa gradien, tanpa ikon dekoratif, tanpa animasi.
-Dials: **ENERGY 2 / RHYTHM 3 / MOTION 1**.
-
-## Isi halaman
-
-| Bagian | Isi |
-|---|---|
-| Header | Merek, navigasi, tombol **Hubungi kami**, garis bawah 1px |
-| Hero | Judul serif besar, ringkasan studio, dua aksi, daftar **Status proyek** |
-| Yang kami kerjakan | Tiga layanan; judul di kolom kiri, isi di kolom kanan |
-| Cara kerja | Empat langkah sebaris, masing-masing dengan garis atas |
-| Yang sudah dikerjakan | Tiga baris proyek lebar: nomor, deskripsi, meta di kanan |
-| Ajakan | Blok tinta penuh dengan satu tombol dan alamat email |
-| Footer | Merek, navigasi, tahun |
-
-## Kustomisasi
+Ubah `site.config.ts`, simpan, halaman langsung berubah. Selesai.
 
 ```bash
 pnpm build        # hasil statis di out/
 pnpm typecheck    # tsc --noEmit
-npx serve out     # pratinjau hasil build
 ```
 
-- **Warna**: token `@theme` di `app/globals.css`, yaitu `paper`, `ink`, `accent`, `muted`, `line`, `card`.
+## Isi config
+
+Semua teks, tautan, dan daftar ada di `site.config.ts`.
+
+| Kunci | Isi |
+|---|---|
+| `name`, `tagline` | Nama studio dan satu baris keterangan; dipakai di header, footer, dan `<title>` |
+| `email`, `url` | Alamat email (tombol memakai `mailto:`) dan URL situs |
+| `nav[]` | Tautan navigasi; tiga pertama tampil di header, semuanya di footer |
+| `hero` | `title`, `highlight` (kata yang disorot amber), `intro`, `primaryCta`, `secondaryCta` |
+| `status` | Daftar proyek berjalan; `note` untuk keterangan kecil. Kosongkan `items` untuk menyembunyikan |
+| `layanan` | `title`, `intro`, dan `items[]` berisi `t`, `d`, `alat` |
+| `proses` | `title`, `intro`, `items[]` berisi `t` dan `d` |
+| `karya` | `title`, `note`, `items[]` berisi `nama`, `d`, `meta`, `href` |
+| `tanya` | `title`, `intro`, `items[]` berisi `q` dan `a` |
+| `kontak` | `title` dan label tombol `cta` |
+
+Setiap daftar yang dikosongkan otomatis tidak dirender, jadi template tetap rapi kalau belum ada karya atau FAQ.
+
+## Fitur
+
+- **Config-driven**: satu file untuk seluruh isi, komponen tidak perlu disentuh.
+- **Statis penuh**: `output: "export"`, hasil build di `out/`; tanpa server, database, API, atau environment variable.
+- **Tanpa JavaScript klien**: tidak ada komponen `"use client"`; FAQ memakai `<details>` native.
+- **Font lokal**: Hedvig Letters Serif dan Reddit Sans di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts.
+- **Token dua tingkat**: primitif (`paper`, `ink`, `teal`, `amber`) dan semantik (`canvas`, `text`, `accent`, `on-accent`, `highlight`, `separator`, `inverse`). Komponen hanya memakai yang semantik.
+- **Kontras terukur**: teks 15,5:1, sekunder 5,5:1, aksen 6,6:1, teks di atas aksen 6,6:1, semuanya di atas WCAG AA.
+- **Aksesibilitas**: fokus keyboard 2px aksen, tap target minimal 44px di layar ≤640px, `lang="id"`, `text-wrap: balance` dan `pretty`.
+- **Responsif**: diuji 1440×900 dan 390×844 tanpa overflow horizontal.
+
+## Kustomisasi
+
+- **Warna**: token di `app/globals.css` blok `@theme`. Ubah nilai primitif, peran semantik ikut berubah.
 - **Font**: ganti file di `app/fonts/`, sesuaikan `localFont` di `app/layout.tsx`.
 - **Banner README**: sunting `docs/banner.html`, buka lewat server statis, ambil screenshot 1280×520.
-- **Contoh proyek**: entri di `dikerjakan` dan `karya` adalah placeholder. Ganti dengan proyek Anda, atau hapus section-nya.
+- **Arah desain**: baca [DESIGN.md](DESIGN.md) sebelum mengubah tata letak; di situ ada alasan tiap keputusan dan daftar larangan.
 
 ## Struktur
 
 ```
 app/
-  layout.tsx        metadata, font lokal, <html lang="id">
-  page.tsx          seluruh section; konstanta dan daftar teks di bagian atas
-  globals.css       token @theme, tipografi dasar, fokus keyboard
+  layout.tsx        metadata dari site.config, font lokal, <html lang="id">
+  page.tsx          merender section dari config
+  globals.css       token @theme, tipografi dasar, fokus, tap target
   not-found.tsx     404
   fonts/            woff2 dan lisensi OFL
-docs/
-  banner.png · banner.html
-  preview-hero.png · preview-desktop.png · preview-mobile.png
+site.config.ts      SEMUA isi halaman
+docs/               banner + screenshot preview
 DESIGN.md           arah desain: palet, tipografi, dials, larangan
 ```
 

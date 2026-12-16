@@ -1,6 +1,6 @@
-# DESIGN.md: landing page template
+# DESIGN.md: Editorial Studio Template
 
-Arah desain untuk template ini. Dibaca bersama `antislop` (filter) sebelum mengubah UI.
+Template landing page studio bergaya editorial. Dibaca bersama `antislop` (filter) sebelum mengubah UI.
 
 ## Identitas
 
