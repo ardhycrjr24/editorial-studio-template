@@ -35,6 +35,12 @@
 
 ## Tampilan
 
+Hero dengan objek 3D (ikosahedron kawat + dua cincin):
+
+![Hero dengan objek 3D](docs/preview-hero.png)
+
+Tampilan desktop penuh:
+
 ![Tampilan desktop penuh](docs/preview-desktop.png)
 
 <p align="center">
