@@ -29,7 +29,7 @@
 | **Jenis** | Landing page studio satu halaman, gaya terminal press (gelap editorial) |
 | **Cocok untuk** | Studio perangkat lunak, agensi desain kecil, konsultan independen, portofolio studio |
 | **Tidak cocok untuk** | Toko online, dashboard, aplikasi multi-halaman, blog |
-| **Isi section** | Header, hero + status proyek, layanan, proses, karya, tanya, ajakan, footer |
+| **Isi section** | Header, hero dengan objek 3D + status proyek, layanan, proses, karya, tanya, ajakan, footer |
 | **Dikendalikan dari** | `site.config.ts` (satu file, tanpa menyentuh komponen) |
 | **Output** | Statis penuh (`out/`), tanpa server, database, atau environment variable |
 
@@ -64,7 +64,8 @@ Semua teks, tautan, dan daftar ada di `site.config.ts`.
 | `name`, `tagline` | Nama studio dan satu baris keterangan; dipakai di header, footer, dan `<title>` |
 | `email`, `url` | Alamat email (tombol memakai `mailto:`) dan URL situs |
 | `nav[]` | Tautan navigasi; tiga pertama tampil di header, semuanya di footer |
-| `hero` | `title`, `highlight` (kata yang disorot amber), `intro`, `primaryCta`, `secondaryCta` |
+| `hero` | `title`, `highlight` (kata yang disorot vermilion), `intro`, `primaryCta`, `secondaryCta` |
+| `scene` | `enabled` (objek 3D hero) dan `caption` (keterangan di bawah objek) |
 | `status` | Daftar proyek berjalan; `note` untuk keterangan kecil. Kosongkan `items` untuk menyembunyikan |
 | `layanan` | `title`, `intro`, dan `items[]` berisi `t`, `d`, `alat` |
 | `proses` | `title`, `intro`, `items[]` berisi `t` dan `d` |
@@ -78,7 +79,8 @@ Setiap daftar yang dikosongkan otomatis tidak dirender, jadi template tetap rapi
 
 - **Config-driven**: satu file untuk seluruh isi, komponen tidak perlu disentuh.
 - **Statis penuh**: `output: "export"`, hasil build di `out/`; tanpa server, database, API, atau environment variable.
-- **Tanpa JavaScript klien**: tidak ada komponen `"use client"`; FAQ memakai `<details>` native.
+- **Hampir tanpa JavaScript klien**: satu-satunya komponen `"use client"` adalah objek 3D di hero (`components/HeroScene.tsx`, three.js ±500 KB). Matikan lewat `scene.enabled: false` dan halaman kembali nol JavaScript. FAQ memakai `<details>` native.
+- **Objek 3D hemat**: ikosahedron kawat + dua cincin, tanpa postprocessing atau tekstur; berhenti saat keluar layar, tab tidak aktif, dan `prefers-reduced-motion` (satu frame diam). Warna dibaca dari token CSS.
 - **Satu font lokal**: Reddit Sans di-host sendiri dari `app/fonts/`; nol permintaan ke Google Fonts. Monospace memakai stack sistem, hanya untuk label data.
 - **Token dua tingkat**: primitif (`ink-950`, `ink-900`, `bone`, `moss`, `vermilion`, `hairline`) dan semantik (`canvas`, `surface`, `text`, `text-muted`, `accent`, `on-accent`, `separator`). Komponen hanya memakai yang semantik.
 - **Kontras terukur di latar gelap**: teks 16,11:1, sekunder 7,86:1, aksen 6,21:1, teks di atas aksen 6,21:1. Semua di atas WCAG AA.
@@ -102,6 +104,8 @@ app/
   globals.css       token @theme, tipografi dasar, fokus, tap target
   not-found.tsx     404
   fonts/            woff2 dan lisensi OFL
+components/
+  HeroScene.tsx     objek 3D hero (three.js), satu-satunya komponen klien
 site.config.ts      SEMUA isi halaman
 docs/               banner + screenshot preview
 DESIGN.md           arah desain: palet, tipografi, dials, larangan

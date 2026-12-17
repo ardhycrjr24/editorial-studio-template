@@ -22,6 +22,11 @@ export const site = {
     primaryCta: "Ceritakan proyek Anda",
     secondaryCta: "Lihat yang sudah dikerjakan",
   },
+  // Objek 3D di hero. Set enabled: false untuk mematikan dan menghemat ±500 KB JavaScript.
+  scene: {
+    enabled: true,
+    caption: "Ikosahedron kawat, diputar pelan. Ganti bentuknya di components/HeroScene.tsx",
+  },
   status: {
     title: "Status proyek",
     note: "Contoh isi. Ganti dengan proyek Anda.",

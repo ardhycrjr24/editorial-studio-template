@@ -36,7 +36,7 @@ Aturan: hanya token semantik yang boleh muncul di `page.tsx`. Primitif hanya dip
 ## Tata letak
 
 - Header menempel, satu baris: merek, navigasi, satu tombol bergaris aksen.
-- Hero: baris meta monospace (tagline dan domain), lalu headline besar, lalu grid dua kolom: salinan dan aksi di kiri, status proyek di kanan.
+- Hero: baris meta monospace (tagline dan domain), lalu headline besar, lalu grid dua kolom: salinan dan aksi di kiri, objek 3D di kanan. Daftar status proyek selebar halaman di bawah grid.
 - Setiap bagian dibuka label monospace bernomor (`01 / Layanan`), judul, lalu isi. Pemisah antar bagian selalu garis 1px.
 - Layanan berbentuk tabel tiga kolom (nomor, nama, keterangan). Proses empat kolom dengan garis atas 2px aksen. Karya berupa baris selebar halaman dengan panah saat hover.
 - Penutup: blok `surface` dengan garis atas 2px aksen, satu tombol isi dan email besar.
@@ -44,8 +44,13 @@ Aturan: hanya token semantik yang boleh muncul di `page.tsx`. Primitif hanya dip
 
 ## Gerak
 
-Hanya transisi warna 150ms pada hover dan fokus. Tidak ada animasi masuk, parallax, marquee, atau loop.
-`prefers-reduced-motion` dimatikan seluruh transisinya.
+Satu-satunya animasi adalah objek 3D di hero: ikosahedron kawat vermilion dan dua cincin tipis, berputar 0,22 rad/detik.
+
+- Berhenti total saat keluar layar (`IntersectionObserver`) dan saat tab tidak aktif; satu-satunya tempat loop diizinkan.
+- `prefers-reduced-motion: reduce`: satu frame diam, tanpa loop.
+- Ukuran CSS dari stylesheet, drawing buffer dari `setSize()`. Jangan pernah membiarkan ukuran buffer menjadi ukuran layout: itu melebarkan grid di layar sempit.
+- Warna objek dibaca dari token CSS (`--color-accent`, `--color-separator`), bukan hex di komponen.
+- Selain itu hanya transisi warna 150ms pada hover dan fokus. Tidak ada animasi masuk, parallax, atau marquee.
 
 ## Sentuhan
 

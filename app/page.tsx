@@ -1,4 +1,5 @@
 import { mailto, site } from "@/site.config";
+import HeroScene from "@/components/HeroScene";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -42,7 +43,7 @@ export default function Page() {
           </h1>
 
           <div className="mt-12 grid gap-10 border-t border-separator pt-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div>
+            <div className="min-w-0">
               <p className="max-w-[34rem] text-[17px] leading-relaxed text-text-muted">{site.hero.intro}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
@@ -60,23 +61,25 @@ export default function Page() {
               </div>
             </div>
 
-            {site.status.items.length > 0 && (
-              <div>
-                <div className="flex items-baseline justify-between font-mono text-[11px] tracking-[0.14em] text-text-muted uppercase">
-                  <span>{site.status.title}</span>
-                  <span>{site.status.items.length} proyek</span>
-                </div>
-                <ol className="mt-3 border-t border-separator">
-                  {site.status.items.map((d) => (
-                    <li key={d.nama} className="flex items-baseline justify-between gap-4 border-b border-separator py-2.5">
-                      <span className="text-[15px]">{d.nama}</span>
-                      <span className="font-mono text-[11px] text-text-muted">{d.status}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
+            {site.scene.enabled && <HeroScene aria={site.scene.caption} />}
           </div>
+
+          {site.status.items.length > 0 && (
+            <div className="mt-10 border-t border-separator pt-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] tracking-[0.14em] text-text-muted uppercase">
+                <span>{site.status.title}</span>
+                <span>{site.status.items.length} proyek</span>
+              </div>
+              <ol className="mt-2 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+                {site.status.items.map((d) => (
+                  <li key={d.nama} className="flex items-baseline justify-between gap-4 border-b border-separator py-2.5">
+                    <span className="text-[15px]">{d.nama}</span>
+                    <span className="font-mono text-[11px] text-text-muted">{d.status}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
         </section>
 
         {site.layanan.items.length > 0 && (
