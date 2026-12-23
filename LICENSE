@@ -1,21 +1,72 @@
-MIT License
+# Lisensi Penggunaan Pribadi (Non-Komersial)
 
-Copyright (c) 2026
+Copyright (c) 2026 Ardhy
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Template ini dilisensikan untuk **penggunaan pribadi, non-komersial** —
+boleh dipakai untuk belajar dan portofolio, **tidak boleh** dipakai untuk
+bisnis atau jual-beli.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Lisensi ini berlaku untuk seluruh isi template: kode, komponen, desain,
+dokumentasi, dan konfigurasi.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+## Yang DIBOLEHKAN
+
+- Menggunakan template ini (utuh atau sebagian) untuk keperluan pribadi:
+  belajar, studi, eksperimen, portofolio, atau situs pribadi yang tidak
+  menghasilkan uang.
+- Memodifikasi template dan menyimpan hasil modifikasinya untuk
+  penggunaan pribadi.
+- Menyebarluaskan ulang template ini dengan lisensi yang sama, tetap
+  menyertakan atribusi "Ardhy" dan berkas lisensi ini.
+
+## Yang TIDAK DIBOLEHKAN
+
+- Menggunakan template ini, utuh atau sebagian, dalam produk, jasa, atau
+  situs yang bersifat komersial — termasuk situs berbayar, layanan
+  berlangganan, halaman dengan tujuan jualan, iklan, atau pekerjaan klien
+  dengan bayaran.
+- Menjual, melisensikan ulang, atau mendistribusikan template ini sebagai
+  produk/templat berbayar, dalam bentuk apa pun.
+- Menghapus atau mengubah lisensi ini, atau menghapus atribusi, dari
+  hasil penggunaan.
+
+## Lisensi komersial
+
+Jika Anda ingin menggunakan template ini untuk bisnis, hubungi pengarang
+untuk lisensi komersial terpisah: https://github.com/ardhycrjr24
+
+## Disclaimer
+
+Template disediakan **"SEBAGAI ADANYA" (AS IS)**, TANPA JAMINAN APAPUN,
+baik yang dinyatakan maupun tersirat. Pengguna menanggung sendiri segala
+risiko terkait kualitas dan penggunaan. Pengarang tidak bertanggung jawab
+atas kerusakan, kerugian, atau masalah apa pun yang timbul dari
+penggunaan template ini.
+
+Catatan: berkas di `app/fonts/` tetap berada di bawah lisensi SIL Open
+Font License (OFL) masing-masing, yang membolehkan penggunaan komersial
+font tersebut. Bagian itu tidak terikat pembatasan non-komersial di atas.
+
+---
+
+## English Summary
+
+This template is licensed for **personal, non-commercial use only**.
+
+Allowed: personal projects, learning, study, experiments, and portfolio
+work that does not generate revenue; modifications for personal use;
+redistribution under the same license with attribution.
+
+Not allowed: use in commercial products, services, client work, or any
+paid offering; resale or redistribution of the template as a paid
+product; removing the license or attribution.
+
+Commercial use requires a separate commercial license — contact the
+author via https://github.com/ardhycrjr24.
+
+PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE AUTHOR IS NOT LIABLE
+FOR ANY DAMAGES ARISING FROM THE USE OF THIS TEMPLATE.
+
+Note: files in `app/fonts/` remain under their own SIL Open Font License
+(OFL), which permits commercial use of those fonts; that part is not
+bound by the non-commercial restriction above.
