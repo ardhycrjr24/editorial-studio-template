@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-Pribadi%20(non-komersial)-d4a017?style=flat-square&labelColor=2b2b2b" alt="lisensi" />
+  <img src="https://img.shields.io/badge/license-AGPL-3.0-blueviolet?style=flat-square&labelColor=2b2b2b" alt="lisensi" />
   <img src="https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=2b2b2b" alt="Next.js" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=2b2b2b" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white&labelColor=2b2b2b" alt="TypeScript" />
@@ -56,7 +56,7 @@ pnpm dev          # http://localhost:3000
 
 Ubah `site.config.ts`, simpan, halaman langsung berubah. Selesai.
 
-> **Lisensi:** template ini untuk penggunaan pribadi, non-komersial — boleh belajar dan portofolio, tidak untuk bisnis. Detail di [LICENSE](LICENSE).
+> **Lisensi:** template ini di bawah AGPL v3 — bebas untuk penggunaan pribadi; versi modifikasi yang di-deploy sebagai layanan wajib di-open-sourcekan (AGPL §13). Detail di [LICENSE](LICENSE).
 
 ```bash
 pnpm build        # hasil statis di out/
@@ -125,5 +125,5 @@ Build menghasilkan folder `out/` yang bisa diunggah ke host statis mana pun (Clo
 
 ## Lisensi dan kredit
 
-- Template: **penggunaan pribadi, non-komersial** — boleh untuk belajar dan portofolio, tidak untuk bisnis/jual-beli. Lihat [LICENSE](LICENSE); lisensi komersial terpisah tersedia, hubungi pengarang.
+- Template: **AGPL v3** — bebas dipakai untuk penggunaan pribadi; versi modifikasi yang di-deploy sebagai layanan wajib menyediakan source code lengkap (AGPL §13). Lihat [LICENSE](LICENSE).
 - Font: Reddit Sans, SIL Open Font License (`app/fonts/RedditSans-OFL.txt`).
